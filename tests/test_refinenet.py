@@ -40,3 +40,16 @@ def test_refinenet_optimize_no_error_with_paramaters(model):
     net = model(input_shape=(3, 32), num_classes=2, pretrained=False)
     params = (p for p in net.parameters() if p.requires_grad)
     optim.Adam(params)
+
+
+def test_refinenet_uses_expected_blocks():
+    from pytorch_refinenet.blocks import (
+        RefineNetBlock, RefineNetBlockImprovedPooling
+    )
+
+    net = RefineNet4Cascade(input_shape=(3, 32), num_classes=2, pretrained=False)
+    assert isinstance(net.refinenet1, RefineNetBlock)
+
+    net_improved = RefineNet4CascadePoolingImproved(
+        input_shape=(3, 32), num_classes=2, pretrained=False)
+    assert isinstance(net_improved.refinenet1, RefineNetBlockImprovedPooling)

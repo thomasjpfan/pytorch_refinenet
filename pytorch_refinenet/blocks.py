@@ -119,7 +119,7 @@ class ChainedResidualPoolImproved(nn.Module):
 
         for i in range(1, 5):
             path = self.__getattr__("block{}".format(i))(path)
-            x += path
+            x = x + path
 
         return x
 
@@ -165,7 +165,7 @@ class RefineNetBlock(BaseRefineNetBlock):
                          ChainedResidualPool, *shapes)
 
 
-class RefineNetBlockImprovedPooling(nn.Module):
+class RefineNetBlockImprovedPooling(BaseRefineNetBlock):
     def __init__(self, features, *shapes):
         super().__init__(features, ResidualConvUnit, MultiResolutionFusion,
                          ChainedResidualPoolImproved, *shapes)

@@ -63,16 +63,16 @@ class BaseRefineNet4Cascade(nn.Module):
         self.layer4_rn = nn.Conv2d(
             2048, 2 * features, kernel_size=3, stride=1, padding=1, bias=False)
 
-        self.refinenet4 = RefineNetBlock(2 * features,
-                                         (2 * features, input_size // 32))
-        self.refinenet3 = RefineNetBlock(features,
-                                         (2 * features, input_size // 32),
-                                         (features, input_size // 16))
-        self.refinenet2 = RefineNetBlock(features,
-                                         (features, input_size // 16),
-                                         (features, input_size // 8))
-        self.refinenet1 = RefineNetBlock(features, (features, input_size // 8),
-                                         (features, input_size // 4))
+        self.refinenet4 = refinenet_block(2 * features,
+                                          (2 * features, input_size // 32))
+        self.refinenet3 = refinenet_block(features,
+                                          (2 * features, input_size // 32),
+                                          (features, input_size // 16))
+        self.refinenet2 = refinenet_block(features,
+                                          (features, input_size // 16),
+                                          (features, input_size // 8))
+        self.refinenet1 = refinenet_block(features, (features, input_size // 8),
+                                          (features, input_size // 4))
 
         self.output_conv = nn.Sequential(
             ResidualConvUnit(features), ResidualConvUnit(features),
